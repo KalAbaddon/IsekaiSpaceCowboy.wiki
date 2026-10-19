@@ -58,6 +58,26 @@ appears nowhere. Also recorded: all four backend slots point at the user's
 local Unsloth Studio, which only the user's browser ever talks to, with keys
 pasted into Settings and stored browser-side only.
 
+## 2026-10-19 — Future-feature guardrails (docs commit `82089d2`)
+
+Design flags for planned Phase 3 features (console-style ship operation by
+clicking and typing, not active flying) were checked against the built phases
+and locked into the specs, spoiler-free:
+
+- Step 1.5: the delay module stays **reason-agnostic** — it emits states only;
+  all flavor text lives in the UI layer.
+- Step 1.8: the send-lock is one gate function ("may we send right now?"), not
+  a busy-flag, so future locks plug in cleanly.
+- Specs §3: presets whose real wait is an event (backend generates content)
+  are legal — floors are lower bounds.
+- Specs §9: the panel-mode string is open-ended; the 3D scene never validates
+  it, so later props can open panels that don't exist yet.
+- Specs §10: props are data (click-to-use from Step 2.4) and player input is
+  layered sources (keyboard / tap / future click-to-walk) over one movement
+  layer.
+- New hard rule 12: a git-ignored `local/` folder holds private design
+  material; it is never committed, pushed, or quoted in public artifacts.
+
 ## What comes next
 
 - **Step 1.4**: text adapter — chat-completions call per spec (vision content
