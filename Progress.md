@@ -35,10 +35,33 @@ console), and the selftest runner. Verified by eye over the LAN.
   belt 60 s, outer system 180 s.
 - **9/9 selftests pass**, verified in a real browser.
 
+## 2026-10-19 — Step 1.3: HTTP wrapper (`ecdeb31`)
+
+One shared `request(url, {method, headers, body, timeoutS, expect})` all four
+backends will use: hard deadline via AbortController (nothing can hang forever),
+failures labeled `timeout` / `http` (with status number) / `network` (a CORS
+block looks identical to a dead connection from inside a browser — the README
+will cover that case), results as parsed JSON or binary Blob.
+**14/14 selftests pass**, verified in a real-time headless browser including a
+deliberately slow test server to prove the timeout path.
+
+## 2026-10-19 — Card standard: Character Card V3 (docs commit `05c4032`)
+
+Cards follow the **CCv3 spec** with **CHARX** (zip: `card.json` + `assets/…`)
+as the native format; PNG (`ccv3` → `chara` chunks) and plain JSON import too;
+export is CHARX-only. Custom asset types `x_voice` / `x_transmission` /
+`x_ambient`; all app data in one extension named after the game:
+`data.extensions.isekai_space_cowboy`. Unknown fields and assets always survive
+a round trip. Lorebooks parse-and-keep. **Naming rule:** everything is named
+after *Isekai Space Cowboy* — the ancestor project's name is dead legacy and
+appears nowhere. Also recorded: all four backend slots point at the user's
+local Unsloth Studio, which only the user's browser ever talks to, with keys
+pasted into Settings and stored browser-side only.
+
 ## What comes next
 
-- **Step 1.3** (explained, awaiting go): one shared HTTP request wrapper for all
-  backends — timeouts so nothing hangs forever, and failures sorted into
-  `timeout` / `http` / `network` kinds.
-- Then: text adapter, the delay clock, character cards, storage, the chat UI,
+- **Step 1.4**: text adapter — chat-completions call per spec (vision content
+  support, thinking-block stripping) plus a live "text test" button that uses
+  the user's own settings.
+- Then: the delay clock, CCv3 cards, IndexedDB storage, the chat UI,
   settings UI, images, radio, video call.

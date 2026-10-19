@@ -17,7 +17,7 @@ Three ways to talk to a character:
 
 ## Where the project stands
 
-**Phase 1 of 3 — "Flat chat" — Step 1.2 of 13 complete** (see
+**Phase 1 of 3 — "Flat chat" — Step 1.3 of 13 complete** (see
 [Progress](Progress) for the running log, and [Documentation](Documentation) for
 user docs.)
 
@@ -38,7 +38,8 @@ python3 -m http.server 8123
 
 - App page: `http://localhost:8123/` — currently a plain boot page.
 - Self-tests: `http://localhost:8123/tests/selftest.html` — should show
-  **9 passed, 0 failed**.
+  **14 passed, 0 failed** (takes a second: a couple of tests deliberately wait
+  on network timeouts; "tests still running…" during that pause is normal).
 
 From another device on your network, use this machine's LAN IP instead of
 `localhost`. A browser "favicon" 404 in the console is normal; we have none yet.

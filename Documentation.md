@@ -12,9 +12,9 @@ the repo's `01-OVERVIEW.md` / `02-SPECS.md` / `03-STEPS.md`.
   meanwhile the repo `README.md` holds these notes.)*
 - **Settings reference** — what every setting does: endpoints & API keys per
   backend, your name, distance presets, timeouts. *(Step 1.9 onward.)*
-- **Character cards** — importing SillyTavern PNG/JSON cards (V2 & V3), and the
-  optional `isekai_space_cowboy` card extension (appearance, video style,
-  reference images, voice). *(Step 1.6 onward.)*
+- **Character cards** — the CCv3 standard: native CHARX files (zip), PNG import
+  (SillyTavern `ccv3`/`chara` chunks) and plain JSON; what the app's card
+  extension and `x_` media assets add. *(Step 1.6 onward.)*
 - **The wait system** — FTL vs. light delay: what the distance presets do to
   reply timing, "signal degraded" flavor vs. real "signal lost" failures.
   *(Step 1.5 onward.)*
